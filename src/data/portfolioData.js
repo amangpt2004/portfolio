@@ -768,7 +768,7 @@ export const OTHER_PROJECTS = [
       'Built with PostgreSQL, Drizzle ORM, Clerk auth, and Stripe billing',
       'Background AI generation powered by Inngest serverless workflows',
     ],
-    github: 'https://github.com/Sanskargupta0/Studdy-Buddy',
+    github: 'https://github.com/amangpt2004/Studdy-Buddy',
     demo: 'https://studdybuddyai.vercel.app/',
     demoWarning: true,
   },
