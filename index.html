@@ -1,0 +1,80 @@
+﻿<!doctype html>
+<html lang="en" class="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <!-- Prevent theme flash before React mounts; default to obsidian dark -->
+    <script>
+      (function () {
+        try {
+          var saved = localStorage.getItem('theme');
+          var isDark = saved ? saved === 'dark' : true;
+          var root = document.documentElement;
+          root.classList.toggle('dark', isDark);
+          root.style.colorScheme = isDark ? 'dark' : 'light';
+        } catch (e) {}
+      })();
+    </script>
+
+    <!-- Primary Meta Tags -->
+    <title>Aman Gupta — Android Developer | Portfolio &amp; Engineering Showcase</title>
+    <meta name="title" content="Aman Gupta — Android Developer" />
+    <meta name="description" content="Portfolio of Aman Gupta, Android Developer specializing in Kotlin, Jetpack Compose, MVVM, Room, CameraX, and AI-powered mobile products like Medico Reminder." />
+    <meta name="keywords" content="Aman Gupta, Android Developer, Kotlin, Jetpack Compose, Medico Reminder, Room DB, CameraX, MVVM, Hilt, Coroutines, Flow, Firebase, Android Engineer, Portfolio" />
+    <meta name="author" content="Aman Gupta" />
+    <meta name="theme-color" content="#09090B" />
+
+    <!-- Open Graph / Facebook / LinkedIn -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Aman Gupta Portfolio" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:title" content="Aman Gupta — Android Developer" />
+    <meta property="og:description" content="Explore the engineering showcase of Aman Gupta, featuring flagship medicine app Medico Reminder, Studdy-Buddy AI, and modern software systems." />
+    <meta property="og:image" content="/og-image.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Aman Gupta — Android &amp; Full-Stack Developer" />
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Aman Gupta — Android Developer" />
+    <meta name="twitter:description" content="Explore the engineering showcase of Aman Gupta, featuring flagship medicine app Medico Reminder." />
+    <meta name="twitter:image" content="/og-image.jpg" />
+
+    <!-- Structured Data (JSON-LD Person Schema) -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "name": "Aman Gupta",
+        "jobTitle": "Android & Full-Stack Developer",
+        "description": "Software & Application Developer specializing in Kotlin, Jetpack Compose, MVVM, Room DB, CameraX PPG sensing, React, and AI systems.",
+        "email": "mailto:amangupta20047@gmail.com",
+        "address": {
+          "@type": "PostalAddress",
+          "addressLocality": "Lucknow",
+          "addressCountry": "IN"
+        },
+        "alumniOf": {
+          "@type": "CollegeOrUniversity",
+          "name": "Khwaja Moinuddin Chishti Language University (KMCLU), Lucknow"
+        },
+        "sameAs": [
+          "https://github.com/amangpt2004",
+          "https://linkedin.com/in/aman-gupta-2361b242a"
+        ]
+      }
+    </script>
+
+    <!-- Google Fonts Preconnect (Reference: League Spartan + Ubuntu + Mono) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=League+Spartan:wght@400;500;600;700&family=Ubuntu:ital,wght@0,400;0,500;0,700;1,400&display=swap" rel="stylesheet" />
+  </head>
+  <body class="bg-[var(--bg-base)] text-[var(--text-primary)] antialiased">
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>

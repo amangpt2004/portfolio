@@ -1,0 +1,94 @@
+/* Exact reference thin top scroll progress bar & View Transition styles */
+:root {
+  --px-ink: hsl(var(--primary));
+  --px-accent: hsl(var(--ring));
+  --px-soft: hsl(var(--muted));
+}
+
+.px-progress {
+  position: fixed;
+  inset: 0 0 auto;
+  height: 4px;
+  background: hsl(var(--ring));
+  transform-origin: 0 50%;
+  z-index: 60;
+}
+
+.px-spot {
+  position: relative;
+  overflow: hidden;
+}
+
+.px-glow-border {
+  position: relative;
+  border-color: hsl(var(--border)) !important;
+}
+
+.px-w {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: top;
+  margin-right: 0.25em;
+  padding-bottom: 0.08em;
+}
+
+.px-marq {
+  overflow: hidden;
+  white-space: nowrap;
+}
+
+.px-track {
+  display: flex;
+  width: max-content;
+}
+
+.px-track span {
+  padding: 0 1.6rem;
+  font-size: clamp(1.5rem, 3.5vw, 2.5rem);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  color: hsl(var(--foreground));
+}
+
+.px-track span:nth-child(even) {
+  color: transparent;
+  -webkit-text-stroke: 1px hsl(var(--border));
+}
+
+.nav-hidden {
+  transform: translateY(-140%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .px-progress {
+    display: none !important;
+  }
+}
+
+/* ==========================================================================
+   VIEW TRANSITIONS CIRCULAR REVEAL (matches sleek-theme-switch.tsx)
+   ========================================================================== */
+::view-transition-group(root) {
+  animation-duration: 0.85s;
+  animation-timing-function: ease;
+}
+
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+::view-transition-old(root) {
+  z-index: 1;
+}
+
+::view-transition-new(root) {
+  z-index: 9999;
+}
+
+html.dark {
+  --px-ink: hsl(var(--primary));
+  --px-accent: hsl(var(--ring));
+  --px-soft: hsl(var(--muted));
+}

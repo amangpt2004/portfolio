@@ -1,0 +1,107 @@
+/* Minimal Obsidian & Light Surface System */
+/* Clean thin 1px borders, zero heavy glassmorphism */
+
+/* Primary Card & Surface Panel */
+.macos-glass-panel,
+.glass-card {
+  position: relative;
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-card);
+  transition: box-shadow var(--duration-ui) var(--ease-spring),
+              border-color var(--duration-ui) var(--ease-spring),
+              background-color var(--duration-ui) var(--ease-spring);
+}
+
+.macos-glass-panel:hover,
+.glass-card:hover {
+  border-color: var(--border-hover);
+  box-shadow: var(--shadow-card-hover);
+}
+
+/* Sticky Minimal Navigation */
+.macos-glass-floating,
+.glass-nav {
+  position: relative;
+  background-color: var(--bg-nav);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+}
+
+/* Subtle Controls, Chips, and Tabs */
+.macos-glass-control,
+.glass-subtle {
+  background-color: var(--bg-subtle);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  color: var(--text-primary);
+  transition: background-color var(--duration-ui) var(--ease-spring),
+              border-color var(--duration-ui) var(--ease-spring),
+              color var(--duration-ui) var(--ease-spring);
+}
+
+.macos-glass-control:hover,
+.glass-subtle:hover {
+  background-color: var(--brand-sage-light);
+  border-color: var(--brand-sage-border);
+}
+
+/* Solid Surface (Detail sheets & Code blocks) */
+.macos-glass-solid {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+}
+
+/* Interactive Card */
+.glass-card-interactive {
+  position: relative;
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-card);
+  transition: border-color var(--duration-ui) var(--ease-spring),
+              box-shadow var(--duration-ui) var(--ease-spring),
+              background-color var(--duration-ui) var(--ease-spring);
+}
+
+.glass-card-interactive:hover {
+  border-color: var(--border-hover);
+  box-shadow: var(--shadow-card-hover);
+}
+
+/* Telemetry & Case Study Metrics Cards */
+.telemetry-card {
+  position: relative;
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+}
+
+/* Phone Mockup Frame Styling */
+.phone-mockup-frame {
+  position: relative;
+  background: #09090B;
+  border: 8px solid #27272A;
+  border-radius: 36px;
+  box-shadow: var(--shadow-lg);
+  overflow: hidden;
+}
+
+.phone-mockup-camera {
+  position: absolute;
+  top: 10px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 12px;
+  height: 12px;
+  background: #18181B;
+  border-radius: 50%;
+  z-index: 40;
+}

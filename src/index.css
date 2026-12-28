@@ -1,0 +1,367 @@
+@import "tailwindcss";
+@import "./styles/design-tokens.css";
+@import "./styles/glass.css";
+@import "./styles/animations.css";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  /* Reference typography: League Spartan (sans) + Ubuntu (headings) + JetBrains Mono */
+  --font-heading: 'Ubuntu', 'League Spartan', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-ubuntu: 'Ubuntu', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-sans: 'League Spartan', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+  /* Reference Tailwind v3 semantic aliases mapped to HSL CSS vars */
+  --color-background: hsl(var(--background));
+  --color-foreground: hsl(var(--foreground));
+  --color-card: hsl(var(--card));
+  --color-card-foreground: hsl(var(--card-foreground));
+  --color-popover: hsl(var(--popover));
+  --color-popover-foreground: hsl(var(--popover-foreground));
+  --color-primary: hsl(var(--primary));
+  --color-primary-foreground: hsl(var(--primary-foreground));
+  --color-secondary: hsl(var(--secondary));
+  --color-secondary-foreground: hsl(var(--secondary-foreground));
+  --color-muted: hsl(var(--muted));
+  --color-muted-foreground: hsl(var(--muted-foreground));
+  --color-accent: hsl(var(--accent));
+  --color-accent-foreground: hsl(var(--accent-foreground));
+  --color-destructive: hsl(var(--destructive));
+  --color-destructive-foreground: hsl(var(--destructive-foreground));
+  --color-border: hsl(var(--border));
+  --color-input: hsl(var(--input));
+  --color-ring: hsl(var(--ring));
+}
+
+html {
+  overflow-x: clip;
+  max-width: 100vw;
+  scroll-behavior: auto;
+  background-color: var(--bg-base);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 1.5;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  min-height: 100vh;
+  overflow-x: clip;
+  max-width: 100vw;
+  background-color: var(--bg-base);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+}
+
+/* Exact reference ::selection */
+::selection {
+  background-color: hsl(var(--ring));
+  color: #FFFFFF;
+}
+
+.el-focus-styles {
+  outline: none;
+}
+.el-focus-styles:focus-visible {
+  outline: 2px solid hsl(var(--ring));
+  outline-offset: 2px;
+}
+
+/* Clean Typography Hierarchy matching Reference */
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-ubuntu);
+  color: var(--text-primary);
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  line-height: 1.3;
+}
+
+p {
+  color: var(--text-muted);
+  line-height: 1.6;
+}
+
+#root {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  overflow-x: clip;
+  max-width: 100vw;
+  background-color: var(--bg-base);
+}
+
+/* Subtle section label badge (neutralized to match reference) */
+.chapter-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  padding: 0.25rem 0.65rem;
+  font-size: 0.7rem;
+  font-weight: 500;
+  font-family: var(--font-mono);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--text-primary);
+  background-color: var(--bg-subtle);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+}
+
+.text-gradient-emerald,
+.text-gradient-olive,
+.text-gradient-cyan,
+.text-gradient-sage {
+  color: var(--ref-ring-text);
+}
+
+/* Hide companion pet while cursor swarm rebuild animation is active (exact match to sanskar.dev) */
+html[data-swarm-active] #oneko,
+html[data-swarm-active] #tiger-pet,
+html[data-swarm-active] #puma-pet,
+html[data-swarm-active] #trex-pet {
+  display: none !important;
+}
+
+/* Animated Puma pet follower (mirrors sanskar.dev #oneko focus rules) */
+#puma-pet,
+#tiger-pet,
+#trex-pet,
+#oneko {
+  outline: none;
+}
+#puma-pet:focus-visible:not([data-pointer-focus]),
+#tiger-pet:focus-visible:not([data-pointer-focus]),
+#trex-pet:focus-visible:not([data-pointer-focus]),
+#oneko:focus-visible:not([data-pointer-focus]) {
+  outline: 2px solid hsl(var(--ring));
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+@keyframes puma-zzz {
+  0% { transform: translate(0, 0) scale(0.75); opacity: 0; }
+  30% { opacity: 1; }
+  100% { transform: translate(7px, -13px) scale(1.08); opacity: 0; }
+}
+
+/* Subtle pulsing glow animations for Work Experience company emblems */
+@keyframes exp-glow-orange {
+  0%, 100% { box-shadow: 0 0 8px rgba(249, 115, 22, 0.45), 0 0 18px rgba(239, 68, 68, 0.22); }
+  50% { box-shadow: 0 0 16px rgba(249, 115, 22, 0.8), 0 0 30px rgba(239, 68, 68, 0.45); }
+}
+
+@keyframes exp-glow-emerald {
+  0%, 100% { box-shadow: 0 0 8px rgba(16, 185, 129, 0.42), 0 0 18px rgba(5, 150, 105, 0.2); }
+  50% { box-shadow: 0 0 16px rgba(52, 211, 153, 0.78), 0 0 28px rgba(16, 185, 129, 0.42); }
+}
+
+@keyframes exp-glow-sky {
+  0%, 100% { box-shadow: 0 0 8px rgba(56, 189, 248, 0.42), 0 0 18px rgba(2, 132, 199, 0.2); }
+  50% { box-shadow: 0 0 16px rgba(56, 189, 248, 0.8), 0 0 28px rgba(2, 132, 199, 0.45); }
+}
+
+.exp-logo-glow-orange {
+  animation: exp-glow-orange 2.4s ease-in-out infinite;
+}
+
+.exp-logo-glow-emerald {
+  animation: exp-glow-emerald 2.6s ease-in-out 0.35s infinite;
+}
+
+.exp-logo-glow-sky {
+  animation: exp-glow-sky 2.8s ease-in-out 0.7s infinite;
+}
+
+/* Vinyl disc rotation for MusicPlayer (exact match to sanskar.dev globals.css) */
+@keyframes vinyl-spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+/* Lion companion (mirrors #oneko accessibility & focus rules from reference) */
+#lion-companion {
+  outline: none;
+}
+#lion-companion:focus-visible:not([data-pointer-focus]) {
+  outline: 2px solid hsl(var(--ring));
+  outline-offset: 3px;
+  border-radius: 9999px;
+}
+
+/* Accessible visible focus states */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+[tabindex]:focus-visible {
+  outline: 2px solid hsl(var(--ring)) !important;
+  outline-offset: 2px !important;
+}
+
+/* Accessible section scroll margins taking sticky navbar into account */
+section[id],
+div[id] {
+  scroll-margin-top: calc(var(--navbar-height, 64px) + 16px);
+}
+
+/* Hide scrollbar utility for compact tab strips */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Subtle keyframes for Lion Intro & Lion Companion */
+@keyframes lion-breathe {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.035); }
+}
+
+@keyframes lion-sheen {
+  0% { transform: translateX(-120%) skewX(-18deg); opacity: 0; }
+  35% { opacity: 0.4; }
+  100% { transform: translateX(160%) skewX(-18deg); opacity: 0; }
+}
+
+@keyframes lion-zzz {
+  0% { transform: translate(0, 0) scale(0.75); opacity: 0; }
+  30% { opacity: 0.9; }
+  100% { transform: translate(8px, -16px) scale(1.05); opacity: 0; }
+}
+
+@keyframes lion-blink {
+  0%, 92%, 100% { opacity: 0; transform: scaleY(0); }
+  95%, 97% { opacity: 0.95; transform: scaleY(1); }
+}
+
+/* Reference Project Item Dashed Card (mirrors src/components/project/project-item.module.css) */
+.ref-project-card {
+  display: flex;
+  flex-direction: row;
+  gap: 28px;
+  border: 1.5px dashed hsl(var(--muted-foreground) / 0.4);
+  padding: 18px;
+  background: transparent;
+  transition: border-color 0.2s ease;
+}
+.ref-project-card:hover,
+.ref-project-card:focus-within {
+  border-color: hsl(var(--muted-foreground) / 0.85);
+}
+.ref-project-banner {
+  position: relative;
+  display: block;
+  flex: 0 0 300px;
+  width: 300px;
+  height: 170px;
+  overflow: hidden;
+  border-radius: 4px;
+  background: hsl(var(--muted));
+}
+.ref-project-banner img {
+  filter: grayscale(1);
+  transition: filter 0.35s ease;
+}
+.ref-project-card:hover .ref-project-banner img,
+.ref-project-card:focus-within .ref-project-banner img {
+  filter: grayscale(0);
+}
+.ref-project-action {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  min-height: 26px;
+  padding: 3px 8px;
+  border-radius: 3px;
+  background: hsl(var(--muted));
+  color: hsl(var(--foreground));
+  font-size: 0.8125rem;
+  font-weight: 500;
+  box-shadow: 0 2px 8px -4px #0006, inset 0 0 0 1px hsl(var(--muted-foreground) / 0.18);
+  transition: background 0.2s ease, color 0.2s ease;
+}
+.ref-project-action:hover {
+  background: hsl(var(--accent));
+}
+.ref-project-tag {
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  padding: 2px 8px;
+  border-radius: 3px;
+  color: hsl(var(--foreground));
+  background: hsl(var(--muted));
+  font-size: 0.75rem;
+  font-weight: 500;
+  box-shadow: 0 2px 4px -1px #0004, inset 0 0 0 1px hsl(var(--muted-foreground) / 0.18);
+}
+
+@media (max-width: 700px) {
+  .ref-project-card {
+    flex-direction: column;
+    gap: 14px;
+    padding: 16px;
+  }
+  .ref-project-banner {
+    flex-basis: auto;
+    width: 100%;
+    height: 210px;
+    border-radius: 6px;
+  }
+  .ref-project-banner img {
+    filter: grayscale(0);
+  }
+}
+
+/* Accessibility: Reduced Motion Override */
+@media (prefers-reduced-motion: reduce) {
+  *, ::before, ::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  .ref-project-banner img {
+    filter: grayscale(0);
+  }
+}
+
+/* Clean resume printing when ResumeModal is open */
+@media print {
+  body:has([data-resume-print]) > :not(:has([data-resume-print])) {
+    display: none !important;
+  }
+  body:has([data-resume-print]) .backdrop-blur-sm {
+    display: none !important;
+  }
+  div:has(> [data-resume-print]) {
+    position: static !important;
+    inset: auto !important;
+    display: block !important;
+    padding: 0 !important;
+  }
+  [data-resume-print] {
+    position: static !important;
+    max-width: none !important;
+    max-height: none !important;
+    overflow: visible !important;
+    border: none !important;
+    box-shadow: none !important;
+    background: #fff !important;
+    color: #09090b !important;
+    transform: none !important;
+  }
+  [data-resume-print] button,
+  [data-resume-print] a[download] {
+    display: none !important;
+  }
+}
