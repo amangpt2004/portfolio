@@ -1,5 +1,7 @@
 # Aman Gupta — Developer Portfolio
 
+**Live site:** [amanguptadev.vercel.app](https://amanguptadev.vercel.app)
+
 Personal portfolio website for **Aman Gupta**, Software & Application Developer specializing in Android (Kotlin, Jetpack Compose, MVVM, Room DB, CameraX), Full-Stack Web (React, Next.js, FastAPI), and AI systems.
 
 ## Highlights
